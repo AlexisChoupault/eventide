@@ -35,7 +35,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to create a calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -55,7 +55,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to read calendars",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -71,7 +71,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to retrieve calendar's accounts",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -92,7 +92,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to update a calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -112,7 +112,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to delete a calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -133,7 +133,7 @@ class CalendarImplem: CalendarApi {
         reminders: [Int64]?,
         recurrenceRule: String? = nil,
         completion: @escaping (Result<Event, Error>) -> Void) {
-        permissionHandler.checkCalendarAccessThenExecute(.writeOnly) { [self] in
+        permissionHandler.checkCalendarAccessThenExecute(.fullAccess) { [self] in
             do {
                 let createdEvent = try easyEventStore.createEvent(
                     calendarId: calendarId,
@@ -156,7 +156,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to create an event in given calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -198,7 +198,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.writeOnly) access is required to create an event in default calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -256,7 +256,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to read events in given calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -324,7 +324,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to update an event in given calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -354,7 +354,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to delete an event in given calendar",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -385,7 +385,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to edit an event's reminder",
                 details: nil
             )))
         } onPermissionError: { error in
@@ -417,7 +417,7 @@ class CalendarImplem: CalendarApi {
         } onPermissionRefused: {
             completion(.failure(PigeonError(
                 code: "ACCESS_REFUSED",
-                message: "Calendar access has been refused or has not been given yet",
+                message: "\(AccessLevel.fullAccess) access is required to edit an event's reminder",
                 details: nil
             )))
         } onPermissionError: { error in
