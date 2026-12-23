@@ -1,3 +1,6 @@
+## 2.4.2
+* **Downgrade to AGP 9.1.1 & Gradle 9.3.1** on Android to ensure full compatibility with Flutter `3.47.x` (while staying compatible with Flutter `3.50+`).
+
 ## 2.4.1
 * **Move eventide source code** in a dedicated package subfolder to fix workspace issues
 
